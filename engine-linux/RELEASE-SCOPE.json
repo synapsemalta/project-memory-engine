@@ -1,0 +1,17 @@
+{
+  "release_version": "8.3.1",
+  "platform": "linux",
+  "development_stage": "S9",
+  "release": false,
+  "certified": false,
+  "native_host_qualified": false,
+  "handoff_enabled": false,
+  "qualified_profiles": [],
+  "api_version": 2,
+  "durable_schema": 8,
+  "continuity_schema": 3,
+  "index_format": 2,
+  "live_installations_modified": false,
+  "automatic_defaults_enabled": true,
+  "automatic_defaults_finalized": false
+}
