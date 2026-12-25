@@ -1,0 +1,5 @@
+AGENTS-SNIPPET-mac-linux.md
+DOUBLE-CLICK-ME-TO-SETUP.command
+claude-plugin-folder/project-memory/skills/project-memory/scripts/setup_embeddings.ps1
+codex-skills-folder/project-memory/scripts/setup_embeddings.sh
+setup_embeddings.sh

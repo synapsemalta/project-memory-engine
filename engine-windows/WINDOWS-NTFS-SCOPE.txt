@@ -1,0 +1,34 @@
+HISTORICAL 6.2.0 EVIDENCE — does not certify 6.2.1. See RELEASE-NOTES-6.2.1.md and validation-evidence.
+
+Windows NTFS Review 11
+
+This separate candidate implements private local-NTFS publication and recovery.
+It admits the current process user, SYSTEM and administrators; reparse paths,
+case-sensitive directories, database hardlink aliases and permissive private
+objects are refused. No protection against malicious code running as the same
+user is claimed. Network/removable filesystems and impersonation are excluded.
+
+The filesystem contract assumes Windows, NTFS, drivers and storage honor their
+flush operations. This is not physical power-loss certification. Ordinary saved
+NORMAL policy is unchanged; notice retirement uses a separate internal FULL
+barrier. Legacy Windows mutable recovery/ferry/hook paths that could bypass the
+API-2 protocol are refused. Retained emergency files must not be deleted to bypass
+a refusal. Use request-bound API2 and the exact original receipt for repair.
+
+Each explicitly authorized repair attempt uses one hosted Windows Server2025 x64
+job, the same 30 named methods as a disposable standard user, and a 20-minute
+cap. Earlier failed attempts are preserved. The native plan lists every case.
+Tests use fictional stores and labelled fault/input-adapter injections.
+A pass covers that engine batch only. Native Codex/Claude lifecycle, real provider
+qualification, other Windows versions/architectures, full M5/M6 certification,
+installation and handoff activation remain outside this candidate's approval.
+The sealed Mac release and all live project data are unchanged.
+
+Named-timezone requests require the declared tzdata 2026.5 runtime dependency
+on Windows. Invalid/absent zones still fail closed; no UTC fallback is used.
+
+Legacy API-1 migrate_project on Windows defaults to a 30-second administrative
+budget when deadline_ms is omitted, within the existing API maximum. Explicit
+caller deadlines are always honored. Ordinary calls and non-Windows defaults
+remain 5 seconds. This permits required protected publication and paired
+migration barriers; it does not skip work or retry inside an expired request.

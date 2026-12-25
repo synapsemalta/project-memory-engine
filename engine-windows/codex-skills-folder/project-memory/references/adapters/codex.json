@@ -1,0 +1,412 @@
+{
+  "format": "pm650-adapter-manifest-v1",
+  "host": "codex",
+  "adapter_module": "memory_v65_adapter_codex.py",
+  "adapter_version": "6.5.0-s9.3",
+  "package_target": "windows",
+  "declared_hook_events": [
+    "Interrupt",
+    "PostCompact",
+    "PostToolUse",
+    "PreCompact",
+    "SessionStart",
+    "Stop",
+    "UserPromptSubmit"
+  ],
+  "hook_event_scope": "adapter_input_parser",
+  "manifest_state": "development_candidate_not_release_qualification",
+  "capability_state_scope": "Packaged evidence only; live health evaluates the exact current fingerprint separately.",
+  "authority": "descriptive_only",
+  "capability_grants": [],
+  "supported_version_ranges": [],
+  "current_native_qualification": false,
+  "source_bindings": {
+    "memory_v65_adapter_codex.py": "0fb1f972402c5a2226d0c1b494623eb1e9ae0e30cd520564797a56a412ef4160",
+    "memory_v65_adapter_base.py": "207a72efca0af0ac2ec2c63c05b4d2567fa253e5c2d8e407d199f542291b5154",
+    "memory_v65_health_tiers.py": "4eef9295067a9325e2fd3075834eb29accdca7de700843f90611260c3b94a5dc",
+    "memory_v65_adapter_state.py": "227fde632fcbe30926105aec916b347905414b01a6dd0073a2b9cb7db111c644",
+    "memory_v65_adapter_bundle.py": "b5ed026e5b22895a7303b32ac44cf592ea7c5f46ce71d94fa20aa5c9e4fe85dd",
+    "memory_v65_meter.py": "c8a9520c1ba7c0a463277eb40278c319024b55489e3b9404f09e9ccc9404e102",
+    "memory_v65_recovery_meter.py": "0d34bea4acc5f2d8db9a9e06461123c96946f3e79445719db4cfcfdf757eb258",
+    "memory_v621_mcp_input.py": "5731e2cde61a3cc6107c69d59a976eb5c7ec659c2139f84291898d764f8ccf3f"
+  },
+  "source_binding_scope": "Listed adapter dependencies only, not the complete engine or host fingerprint.",
+  "interfaces": {
+    "memory_api": {
+      "required_fields": [
+        "api_version"
+      ],
+      "basis": "Project Memory API 2",
+      "version_sensitive": false,
+      "conditional_required_fields": {
+        "saved_memory_read": [
+          "project_id",
+          "store_epoch"
+        ],
+        "checkpoint_task": [
+          "host_session_key",
+          "agent_id",
+          "task_run_id",
+          "context_generation",
+          "active_request_ref",
+          "operation_id"
+        ],
+        "source_write": [
+          "context_id",
+          "action_id"
+        ]
+      },
+      "notes": [
+        "Operation-specific API schemas add fields; this is not a replacement request schema.",
+        "Model-supplied identifiers select scope; they never attest native identity."
+      ]
+    },
+    "checkpoint_receipt": {
+      "required_fields": [
+        "checkpoint_id",
+        "payload_sha256"
+      ],
+      "basis": "Exact checkpoint receipt and subsequent read-back",
+      "version_sensitive": false,
+      "conditional_required_fields": {},
+      "notes": [
+        "A saved file, a handshake, or a model claim is not receipt verification."
+      ]
+    },
+    "assisted_checkpoint_read": {
+      "required_fields": [
+        "task_run_id",
+        "context_generation",
+        "budget.max_bytes"
+      ],
+      "basis": "Explicit bounded API-2 resume_task inspection",
+      "version_sensitive": false,
+      "conditional_required_fields": {},
+      "notes": [
+        "Verify exact checkpoint ID/hash, owner, scope, request binding and complete provisional details.",
+        "REQUEST_RECOVERY_INCOMPLETE can carry valid saved details; it grants no mutation or completed recovery authority.",
+        "This is requested checkpoint retrieval, not recovery_package, an episode ledger, an injected card or automatic continuation."
+      ]
+    },
+    "recovery_ledger": {
+      "required_fields": [
+        "recovery_episode_id"
+      ],
+      "basis": "Project Memory combined allowance",
+      "version_sensitive": false,
+      "conditional_required_fields": {},
+      "notes": [
+        "The recovery card and subsequent reads share one episode allowance."
+      ]
+    },
+    "native_identity": {
+      "required_fields": [
+        "x-codex-turn-metadata.thread_id",
+        "x-codex-turn-metadata.turn_id"
+      ],
+      "basis": "Observed native SDK RequestContext.meta contract",
+      "version_sensitive": true,
+      "conditional_required_fields": {},
+      "notes": [
+        "Envelope may be an object or JSON string.",
+        "Native SDK origin is required; presence in tool arguments grants nothing."
+      ]
+    },
+    "hook_input": {
+      "required_fields": [
+        "session_id",
+        "hook_event_name"
+      ],
+      "basis": "https://learn.chatgpt.com/docs/hooks",
+      "version_sensitive": false,
+      "conditional_required_fields": {
+        "PostToolUse": [
+          "tool_name"
+        ]
+      },
+      "notes": [
+        "Accepted parser events: Interrupt, PostCompact, PostToolUse, PreCompact, SessionStart, Stop, UserPromptSubmit",
+        "Unknown fields are ignored; invalid required values refuse that observation.",
+        "Supported parser events do not assert that the host has executed them."
+      ]
+    },
+    "context_delivery": {
+      "required_fields": [
+        "hookSpecificOutput.hookEventName",
+        "hookSpecificOutput.additionalContext"
+      ],
+      "basis": "https://learn.chatgpt.com/docs/hooks",
+      "version_sensitive": false,
+      "conditional_required_fields": {},
+      "notes": [
+        "Actual model-visible delivery needs native evidence on the current fingerprint."
+      ]
+    },
+    "episode_signals": {
+      "required_fields": [
+        "session_id",
+        "hook_event_name"
+      ],
+      "basis": "https://learn.chatgpt.com/docs/hooks",
+      "version_sensitive": false,
+      "conditional_required_fields": {
+        "SessionStart recovery": [
+          "source=compact"
+        ],
+        "compaction": [
+          "trigger=manual|auto"
+        ]
+      },
+      "notes": [
+        "An episode requires completion evidence; occupancy decrease alone is not confirmation."
+      ]
+    },
+    "interruption": {
+      "required_fields": [
+        "session_id",
+        "hook_event_name=Interrupt",
+        "turn_id"
+      ],
+      "basis": "https://learn.chatgpt.com/docs/hooks",
+      "version_sensitive": false,
+      "conditional_required_fields": {},
+      "notes": [
+        "Native interruption and end-of-turn behavior still require their own proof."
+      ]
+    },
+    "meter": {
+      "required_fields": [
+        "type=event_msg",
+        "payload.type=token_count",
+        "payload.info.last_token_usage.total_tokens",
+        "payload.info.model_context_window",
+        "timestamp"
+      ],
+      "basis": "Observed rollout format, not a stable public meter API",
+      "version_sensitive": true,
+      "conditional_required_fields": {
+        "file_header": [
+          "type=session_meta",
+          "payload.id"
+        ],
+        "if input_tokens and output_tokens exist": [
+          "input_tokens+output_tokens=total_tokens"
+        ],
+        "SDK-bound recovery response usage": [
+          "type=token_usage_record",
+          "payload.thread_id",
+          "payload.session_id",
+          "payload.turn_id",
+          "payload.root_turn_id",
+          "payload.response_id",
+          "payload.usage",
+          "turn_context.payload.model",
+          "turn_context.payload.turn_id",
+          "validated same-model window-bearing sample"
+        ],
+        "if a compaction was observed": [
+          "after-compaction timestamp and file offset"
+        ],
+        "if the chat has never compacted": [
+          "no compaction offset or timestamp",
+          "zero compaction count",
+          "no pending compaction"
+        ]
+      },
+      "notes": [
+        "Never use lifetime totals or subtract cached input.",
+        "The header must match the exact chat. Gaps invalidate older samples.",
+        "Only recovery with the actual SDK turn accepts response usage before token_count.",
+        "A validated never-compacted restart accepts current-turn usage without inventing a compaction marker.",
+        "All six usage counters and the inherited window are checked; budgets stay unchanged.",
+        "Changed or missing model, turn or window disables inherited-window response usage."
+      ]
+    },
+    "transcript_compaction": {
+      "required_fields": [
+        "type=compacted"
+      ],
+      "basis": "Observed rollout format",
+      "version_sensitive": true,
+      "conditional_required_fields": {},
+      "notes": [
+        "The reader retains the exact file offset, never transcript text."
+      ]
+    }
+  },
+  "native_evidence": [
+    {
+      "id": "frozen-m1-single-cycle",
+      "source_report": "M1-COMPATIBILITY-EVIDENCE.json",
+      "source_report_origin": "development_repository_root",
+      "source_sha256": "5255a2d75b5e6a62920e852c3bd04d6b90238dee235727476e2929b474b5c44b",
+      "host": "codex",
+      "app_version": "26.1007.21159",
+      "cli_version": "0.162.0-alpha.17.2",
+      "adapter_version": "6.5.0-m1.2",
+      "platform": {
+        "system": "Darwin",
+        "release": "24.5.0",
+        "machine": "arm64"
+      },
+      "fingerprint_sha256": "28b718c32aaf8ed2dcd6322e5aad118bb57023ffec178cad4f59f36bb76823d2",
+      "candidate_manifest_sha256": "bdeb46608f80b872de47bcdaf15437e1047834520ea20ab9761d4e5a3eb3ed66",
+      "observed_capabilities": [
+        "meter",
+        "hook_execution",
+        "model_visible_delivery",
+        "mcp_connection",
+        "native_identity",
+        "checkpoint_readback"
+      ],
+      "applies_to_current_adapter": false,
+      "full_native_qualification": false,
+      "scope": "Frozen M1 normal-message checkpoint cycle only; later runtime and recovery need new evidence."
+    }
+  ],
+  "capabilities": {
+    "meter": {
+      "interfaces": [
+        "meter"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": [
+        "frozen-m1-single-cycle"
+      ]
+    },
+    "hook_execution": {
+      "interfaces": [
+        "hook_input"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": [
+        "frozen-m1-single-cycle"
+      ]
+    },
+    "model_visible_delivery": {
+      "interfaces": [
+        "hook_input",
+        "context_delivery"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": [
+        "frozen-m1-single-cycle"
+      ]
+    },
+    "mcp_connection": {
+      "interfaces": [
+        "memory_api"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": [
+        "frozen-m1-single-cycle"
+      ]
+    },
+    "native_identity": {
+      "interfaces": [
+        "native_identity"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": [
+        "frozen-m1-single-cycle"
+      ]
+    },
+    "checkpoint_readback": {
+      "interfaces": [
+        "memory_api",
+        "checkpoint_receipt"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": [
+        "frozen-m1-single-cycle"
+      ]
+    },
+    "recovery": {
+      "interfaces": [
+        "episode_signals",
+        "context_delivery",
+        "recovery_ledger"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "toolgap": {
+      "interfaces": [
+        "hook_input",
+        "checkpoint_receipt"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "recall": {
+      "interfaces": [
+        "memory_api"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "recovery_package": {
+      "interfaces": [
+        "memory_api",
+        "recovery_ledger"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "assisted_checkpoint_retrieval": {
+      "interfaces": [
+        "memory_api",
+        "checkpoint_receipt",
+        "assisted_checkpoint_read"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "ai_checkpoint": {
+      "interfaces": [
+        "memory_api",
+        "checkpoint_receipt"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "status": {
+      "interfaces": [
+        "memory_api"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "episodes": {
+      "interfaces": [
+        "episode_signals"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "unattended_consolidation": {
+      "interfaces": [
+        "memory_api",
+        "native_identity",
+        "checkpoint_receipt"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "interruption": {
+      "interfaces": [
+        "interruption"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    }
+  },
+  "verification_policy": [
+    "Exact host, platform, adapter, integration and source evidence is required.",
+    "A version change requires re-verification; absence of evidence does not mean broken.",
+    "Parser success and server initialization cannot grant a capability tier.",
+    "Missing mandatory fields make the dependent observation unavailable; units are never guessed.",
+    "This file cannot change identity checks, source authority, hook trust, stores or receipts."
+  ],
+  "sha256": "119354e5d1eeb44731c5d23df30df8dbb27c160ac38e005b9416316f0fbebdfa"
+}
