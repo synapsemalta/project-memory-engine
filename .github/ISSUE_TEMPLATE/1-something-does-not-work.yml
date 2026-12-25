@@ -1,0 +1,36 @@
+name: Something doesn't work
+description: A fault in Setup, in the control panel or in a chat
+body:
+  - type: markdown
+    attributes:
+      value: Everybody can read this. Please leave out your memories, chats, names and keys.
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, what did you expect, and what happened?
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Your computer
+      options: [Mac, Windows, Linux]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of Project Memory and of your system
+      placeholder: Project Memory 8.3.1, macOS 15.6
+    validations:
+      required: true
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which AI app?
+      multiple: true
+      options: [Claude Code, Codex, Cowork, OpenClaw, none of them]
+  - type: textarea
+    id: more
+    attributes:
+      label: What Setup or the control panel said, word for word
