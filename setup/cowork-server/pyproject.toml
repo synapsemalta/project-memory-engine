@@ -1,0 +1,21 @@
+[project]
+name = "project-memory-cowork-host"
+version = "6.5.0"
+description = "Native-host dispatcher for explicitly activated project-local Project Memory engines."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["mcp==1.30.0"]
+
+[project.scripts]
+project-memory-cowork-host = "project_memory_cowork_server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["project_memory_cowork_server.py", "project_memory_cowork_dispatch.py", "project_memory_cowork_worker.py", "project_memory_cowork_protocol.py", "project_memory_cowork_roots.py", "project_memory_cowork_health.py", "project_memory_cowork_job.py", "pm_cowork_storage.py", "pm_cowork_windows_fs.py", "pm_cowork_meta_probe.py", "memory_v65_adapter_base.py", "memory_v65_health.py", "memory_v65_health_tiers.py", "memory_v65_mcp_health.py", "memory_v65_adapter_cowork.py"]
+sources = ["."]
+
+[tool.hatch.build.targets.sdist]
+include = ["*.py", "pyproject.toml", "README.md"]

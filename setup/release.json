@@ -1,0 +1,76 @@
+{
+  "format": 1,
+  "product_version": "8.3.1",
+  "engine_version": "8.3.1",
+  "channel": "candidate",
+  "full_native_lifecycle_qualified": false,
+  "handoff_enabled": false,
+  "qualified_profiles": [],
+  "payloads": {},
+  "runtimes": {
+    "mac-arm64": {
+      "file": "cpython-3.13.16+20261003-aarch64-apple-darwin-install_only_stripped.tar.gz",
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261003/cpython-3.13.16%2B20261003-aarch64-apple-darwin-install_only_stripped.tar.gz",
+      "sha256": "9e01f63bbb08576cd9c8bc2d0564d098cb30c8453a0cd4bcf6aef458f6d2a147"
+    },
+    "mac-x64": {
+      "file": "cpython-3.13.16+20261003-x86_64-apple-darwin-install_only_stripped.tar.gz",
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261003/cpython-3.13.16%2B20261003-x86_64-apple-darwin-install_only_stripped.tar.gz",
+      "sha256": "b4dad38ba6a344555ccb71a1b08caad0a6c0dda88c5803658bc95bd7f04e9f5c"
+    },
+    "windows-x64": {
+      "file": "cpython-3.13.16+20261003-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+      "url": "https://github.com/astral-sh/python-build-standalone/releases/download/20261003/cpython-3.13.16%2B20261003-x86_64-pc-windows-msvc-install_only_stripped.tar.gz",
+      "sha256": "ec43f1a85c29f147d7ae2d13218c52c70b24a983a82ab22d6c607c0593060e10"
+    }
+  },
+  "ollama": {
+    "mac": {
+      "version": "0.35.1",
+      "file": "ollama-darwin.tgz",
+      "url": "https://github.com/ollama/ollama/releases/download/v0.35.1/ollama-darwin.tgz",
+      "sha256": "3137dbf28948ee844e0fb3e584d9b5de6879d73d9f0cb7eff3ad64930601d307",
+      "download_bytes": 159625239
+    },
+    "windows": {
+      "version": "0.35.1",
+      "file": "ollama-windows-amd64.zip",
+      "url": "https://github.com/ollama/ollama/releases/download/v0.35.1/ollama-windows-amd64.zip",
+      "sha256": "dc50b9ca7f9023c86525012632cd1615b093d0407987444a7f62ecab617e8e93",
+      "download_bytes": 1471094402
+    },
+    "windows-arm64": {
+      "version": "0.35.1",
+      "file": "ollama-windows-arm64.zip",
+      "url": "https://github.com/ollama/ollama/releases/download/v0.35.1/ollama-windows-arm64.zip",
+      "sha256": "1aced40f0654eae8ef1ba07fa101be4b48225308288b0f54c5681ccf1e4199db"
+    }
+  },
+  "engine_acceptance_methods": 166,
+  "codex_cli": {
+    "mac-arm64": {
+      "version": "0.160.1",
+      "file": "codex-aarch64-apple-darwin.tar.gz",
+      "url": "https://github.com/openai/codex/releases/download/rust-v0.160.1/codex-aarch64-apple-darwin.tar.gz",
+      "sha256": "670af2b049d9c95afb74d7da385f30c5033d13a07175001dd8958c51944984d0",
+      "download_bytes": 95904314,
+      "binary": "codex-aarch64-apple-darwin"
+    },
+    "mac-x64": {
+      "version": "0.160.1",
+      "file": "codex-x86_64-apple-darwin.tar.gz",
+      "url": "https://github.com/openai/codex/releases/download/rust-v0.160.1/codex-x86_64-apple-darwin.tar.gz",
+      "sha256": "8d938ddb93c4424b1d45f1606984ed514c5aa70e463302a6a2227fba7af02db7",
+      "download_bytes": 104706570,
+      "binary": "codex-x86_64-apple-darwin"
+    },
+    "windows-x64": {
+      "version": "0.160.1",
+      "file": "codex-x86_64-pc-windows-msvc.exe.tar.gz",
+      "url": "https://github.com/openai/codex/releases/download/rust-v0.160.1/codex-x86_64-pc-windows-msvc.exe.tar.gz",
+      "sha256": "12cf8aa4f5e4ef3e6602f6c0e98838f8092f63357f01bd3c7379b216df27cc78",
+      "download_bytes": 109286941,
+      "binary": "codex-x86_64-pc-windows-msvc.exe"
+    }
+  }
+}

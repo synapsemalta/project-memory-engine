@@ -1,0 +1,335 @@
+{
+  "format": "pm650-adapter-manifest-v1",
+  "host": "cowork",
+  "adapter_module": "memory_v65_adapter_cowork.py",
+  "adapter_version": "6.5.0-cowork-6",
+  "package_target": "native-host-observed-at-runtime",
+  "declared_hook_events": [
+    "PostCompact",
+    "PostModelSwitch",
+    "PostToolBatch",
+    "PostToolUse",
+    "PreCompact",
+    "PreModelSwitch",
+    "SessionStart",
+    "Stop",
+    "UserPromptSubmit"
+  ],
+  "hook_event_scope": "fingerprint_configuration_only",
+  "manifest_state": "development_candidate_not_release_qualification",
+  "capability_state_scope": "Packaged evidence only; live health evaluates the exact current fingerprint separately.",
+  "authority": "descriptive_only",
+  "capability_grants": [],
+  "supported_version_ranges": [],
+  "current_native_qualification": false,
+  "source_bindings": {
+    "memory_v65_adapter_cowork.py": "b7bd5d17051cc7000354ec16ff8ed95a18cd3a46d2293f97baa8ad5c1347ca6c",
+    "memory_v65_adapter_base.py": "207a72efca0af0ac2ec2c63c05b4d2567fa253e5c2d8e407d199f542291b5154",
+    "memory_v65_health_tiers.py": "4eef9295067a9325e2fd3075834eb29accdca7de700843f90611260c3b94a5dc",
+    "memory_v65_adapter_state.py": "227fde632fcbe30926105aec916b347905414b01a6dd0073a2b9cb7db111c644",
+    "memory_v65_adapter_bundle.py": "b5ed026e5b22895a7303b32ac44cf592ea7c5f46ce71d94fa20aa5c9e4fe85dd"
+  },
+  "source_binding_scope": "Listed adapter dependencies only, not the complete engine or host fingerprint.",
+  "interfaces": {
+    "memory_api": {
+      "required_fields": [
+        "api_version"
+      ],
+      "basis": "Project Memory API 2",
+      "version_sensitive": false,
+      "conditional_required_fields": {
+        "saved_memory_read": [
+          "project_id",
+          "store_epoch"
+        ],
+        "checkpoint_task": [
+          "host_session_key",
+          "agent_id",
+          "task_run_id",
+          "context_generation",
+          "active_request_ref",
+          "operation_id"
+        ],
+        "source_write": [
+          "context_id",
+          "action_id"
+        ]
+      },
+      "notes": [
+        "Operation-specific API schemas add fields; this is not a replacement request schema.",
+        "Model-supplied identifiers select scope; they never attest native identity."
+      ]
+    },
+    "checkpoint_receipt": {
+      "required_fields": [
+        "checkpoint_id",
+        "payload_sha256"
+      ],
+      "basis": "Exact checkpoint receipt and subsequent read-back",
+      "version_sensitive": false,
+      "conditional_required_fields": {},
+      "notes": [
+        "A saved file, a handshake, or a model claim is not receipt verification."
+      ]
+    },
+    "assisted_checkpoint_read": {
+      "required_fields": [
+        "task_run_id",
+        "context_generation",
+        "budget.max_bytes"
+      ],
+      "basis": "Explicit bounded API-2 resume_task inspection",
+      "version_sensitive": false,
+      "conditional_required_fields": {},
+      "notes": [
+        "Verify exact checkpoint ID/hash, owner, scope, request binding and complete provisional details.",
+        "REQUEST_RECOVERY_INCOMPLETE can carry valid saved details; it grants no mutation or completed recovery authority.",
+        "This is requested checkpoint retrieval, not recovery_package, an episode ledger, an injected card or automatic continuation."
+      ]
+    },
+    "recovery_ledger": {
+      "required_fields": [
+        "recovery_episode_id"
+      ],
+      "basis": "Project Memory combined allowance",
+      "version_sensitive": false,
+      "conditional_required_fields": {},
+      "notes": [
+        "The recovery card and subsequent reads share one episode allowance."
+      ]
+    },
+    "native_identity": {
+      "required_fields": [],
+      "basis": "No supported identity provider proven for this host",
+      "version_sensitive": true,
+      "conditional_required_fields": {},
+      "notes": [
+        "No caller-supplied metadata or hook-issued token is accepted as a substitute."
+      ]
+    },
+    "host_launch": {
+      "required_fields": [
+        "mcpServers.project-memory-cowork-host.command",
+        "mcpServers.project-memory-cowork-host.args",
+        "mcpServers.project-memory-cowork-host.env.MEMORY_DIRECT_IO"
+      ],
+      "basis": "https://support.claude.com/en/articles/13837440-use-plugins-in-claude",
+      "version_sensitive": true,
+      "conditional_required_fields": {},
+      "notes": [
+        "Uses the installed native interpreter and exact generated bootstrap.",
+        "The plugin ships no hooks. Local startup does not prove model tool availability."
+      ]
+    },
+    "root_route": {
+      "required_fields": [
+        "project_root"
+      ],
+      "basis": "Native activation registry",
+      "version_sensitive": false,
+      "conditional_required_fields": {},
+      "notes": [
+        "The exact root must be registered for Cowork; VM/shared-filesystem stores are refused."
+      ]
+    },
+    "hook_input": {
+      "required_fields": [],
+      "basis": "Not shipped or natively verified",
+      "version_sensitive": true,
+      "conditional_required_fields": {},
+      "notes": []
+    },
+    "context_delivery": {
+      "required_fields": [],
+      "basis": "Not shipped or natively verified",
+      "version_sensitive": true,
+      "conditional_required_fields": {},
+      "notes": []
+    },
+    "meter": {
+      "required_fields": [],
+      "basis": "No verified Cowork meter reader",
+      "version_sensitive": true,
+      "conditional_required_fields": {},
+      "notes": []
+    },
+    "episode_signals": {
+      "required_fields": [],
+      "basis": "No verified Cowork lifecycle channel",
+      "version_sensitive": true,
+      "conditional_required_fields": {},
+      "notes": []
+    },
+    "interruption": {
+      "required_fields": [],
+      "basis": "No verified Cowork interruption channel",
+      "version_sensitive": true,
+      "conditional_required_fields": {},
+      "notes": []
+    }
+  },
+  "native_evidence": [
+    {
+      "id": "claude-desktop-probe-unavailable",
+      "source_report": "S7-CLAUDE-NATIVE-PROBE-VALIDATION.json",
+      "source_report_origin": "development_repository_root",
+      "source_sha256": "e3e0073917fb641bcb2d5e567f70ea7980bdfd2fef2f8e17b0dc0b325223f1e8",
+      "host": "claude-desktop-merged-chat",
+      "installed_app_version": "2.31226.1",
+      "active_runtime_version": null,
+      "adapter_version": null,
+      "probe_build_id": "f1c7138c-ec38-4c6f-b35c-92dfce98ce7a",
+      "probe_archive_sha256": "166a7d3554e26ba8bdd55b50ec75f79f55a7dbbdb0c12aac9523d9188120f62d",
+      "observed_capabilities": [],
+      "observation": "Probe startup advertised two tools; model tool discovery failed twice.",
+      "applies_to_current_adapter": false,
+      "full_native_qualification": false,
+      "scope": "A separate diagnostic plugin, not a native invocation of the candidate memory server."
+    }
+  ],
+  "capabilities": {
+    "meter": {
+      "interfaces": [
+        "meter"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "hook_execution": {
+      "interfaces": [
+        "hook_input"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "model_visible_delivery": {
+      "interfaces": [
+        "hook_input",
+        "context_delivery"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "mcp_connection": {
+      "interfaces": [
+        "memory_api",
+        "host_launch",
+        "root_route"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "native_identity": {
+      "interfaces": [
+        "native_identity"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "checkpoint_readback": {
+      "interfaces": [
+        "memory_api",
+        "checkpoint_receipt"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "recovery": {
+      "interfaces": [
+        "episode_signals",
+        "context_delivery",
+        "recovery_ledger"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "toolgap": {
+      "interfaces": [
+        "hook_input",
+        "checkpoint_receipt"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "recall": {
+      "interfaces": [
+        "memory_api",
+        "host_launch",
+        "root_route"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "recovery_package": {
+      "interfaces": [
+        "memory_api",
+        "recovery_ledger",
+        "host_launch",
+        "root_route"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "assisted_checkpoint_retrieval": {
+      "interfaces": [
+        "memory_api",
+        "checkpoint_receipt",
+        "assisted_checkpoint_read",
+        "host_launch",
+        "root_route"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "ai_checkpoint": {
+      "interfaces": [
+        "memory_api",
+        "checkpoint_receipt",
+        "host_launch",
+        "root_route"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "status": {
+      "interfaces": [
+        "memory_api",
+        "host_launch",
+        "root_route"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "episodes": {
+      "interfaces": [
+        "episode_signals"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "unattended_consolidation": {
+      "interfaces": [
+        "memory_api",
+        "native_identity",
+        "checkpoint_receipt"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    },
+    "interruption": {
+      "interfaces": [
+        "interruption"
+      ],
+      "current_state": "unverified",
+      "historical_evidence_ids": []
+    }
+  },
+  "verification_policy": [
+    "Exact host, platform, adapter, integration and source evidence is required.",
+    "A version change requires re-verification; absence of evidence does not mean broken.",
+    "Parser success and server initialization cannot grant a capability tier.",
+    "Missing mandatory fields make the dependent observation unavailable; units are never guessed.",
+    "This file cannot change identity checks, source authority, hook trust, stores or receipts."
+  ],
+  "sha256": "23f4e4b48a806c8c3643fe85ce2fec51cca7881f692c8978bee1e84044186fd9"
+}

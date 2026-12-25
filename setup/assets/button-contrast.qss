@@ -1,0 +1,15 @@
+/* 6.4.0 installer-only appearance correction; no engine or approval changes. */
+QFrame#card QPushButton#primary {
+    background: #0b626b;
+    color: #ffffff;
+    border-color: #0b626b;
+}
+QFrame#card QPushButton#primary:hover {
+    background: #084f57;
+    color: #ffffff;
+}
+QPushButton#primary:disabled, QFrame#card QPushButton#primary:disabled {
+    background: #d8e7e9;
+    color: #385963;
+    border-color: #b9cfd3;
+}

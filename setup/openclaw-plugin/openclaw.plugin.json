@@ -1,0 +1,13 @@
+{
+  "id": "project-memory",
+  "name": "Project Memory",
+  "description": "Records each new message from the person in projects set up with Project Memory and asks for checkpoints before work is lost. Never forwards message text.",
+  "activation": { "onStartup": true },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "dataFolder": { "type": "string", "minLength": 1, "maxLength": 4096 }
+    }
+  }
+}
