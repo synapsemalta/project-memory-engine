@@ -1,0 +1,7 @@
+PySide6==6.10.2
+mcp==1.30.0
+tzdata==2026.5
+
+psutil==7.0.0
+# Linux: Setup unpacks Ollama's .tar.zst download itself.
+zstandard==0.26.0; sys_platform == "linux"

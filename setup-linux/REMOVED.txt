@@ -1,0 +1,2 @@
+tools/app-icon.icns
+tools/app-icon.ico
