@@ -1,0 +1,2 @@
+# Every file is compared by its bytes (tools/assemble.py --check): git must not change line endings.
+* -text
