@@ -7,7 +7,7 @@
 One memory for Claude Code, Codex, Cowork and OpenClaw. It lives in your project's folder, on your own computer. Free and open
 source, for Mac, Windows and Linux.
 
-[Get it](#get-it) · [Does it help?](#does-it-help) · [How it works](docs/HOW-IT-WORKS.md) · [System card](docs/SYSTEM-CARD.md) · [Build it yourself](docs/BUILDING.md) · [User guide](setup/docs/USER-GUIDE.md)
+[Get it](#get-it) · [Does it help?](#does-it-help) · [How it works](docs/HOW-IT-WORKS.md) · [System card](docs/SYSTEM-CARD.md) · [Technical specification](docs/Project-Memory-Engine-Technical-Specification.pdf) · [Build it yourself](docs/BUILDING.md) · [User guide](setup/docs/USER-GUIDE.md)
 
 ## What it does
 
@@ -115,7 +115,7 @@ looks into a downloaded app and compares it with this source:
 | `setup/` | The Setup app for Mac and Windows, with the server of the control panel |
 | `setup-linux/` | Only the files that are different on Linux |
 | `panel/` | The page of the control panel |
-| `docs/` | How it works, the system card, and how to build it |
+| `docs/` | How it works, the system card, the technical specification, and how to build it |
 | `tools/` | Puts the packages together and runs the tests |
 
 [docs/BUILDING.md](docs/BUILDING.md) says how to build the app from there and how to run the tests. Ideas, faults
