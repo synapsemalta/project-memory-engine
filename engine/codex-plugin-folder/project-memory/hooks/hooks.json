@@ -1,0 +1,100 @@
+{
+  "description": "Project Memory 6.5 fail-open continuity, session-bound checkpoint, compaction, and INDEX repair hooks.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/continuity_hook.py\" --host codex",
+            "commandWindows": "python \"${PLUGIN_ROOT}/hooks/continuity_hook.py\" --host codex",
+            "timeout": 20,
+            "additionalContextLimit": 5000,
+            "statusMessage": "Checking project continuity"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/continuity_hook.py\" --host codex",
+            "commandWindows": "python \"${PLUGIN_ROOT}/hooks/continuity_hook.py\" --host codex",
+            "timeout": 20,
+            "additionalContextLimit": 5000
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/continuity_hook.py\" --host codex",
+            "commandWindows": "python \"${PLUGIN_ROOT}/hooks/continuity_hook.py\" --host codex",
+            "timeout": 20,
+            "additionalContextLimit": 5000
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/continuity_hook.py\" --host codex",
+            "commandWindows": "python \"${PLUGIN_ROOT}/hooks/continuity_hook.py\" --host codex",
+            "timeout": 15,
+            "additionalContextLimit": 1000
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/continuity_hook.py\" --host codex",
+            "commandWindows": "python \"${PLUGIN_ROOT}/hooks/continuity_hook.py\" --host codex",
+            "timeout": 20,
+            "additionalContextLimit": 5000
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "manual|auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/continuity_hook.py\" --host codex",
+            "commandWindows": "python \"${PLUGIN_ROOT}/hooks/continuity_hook.py\" --host codex",
+            "timeout": 20,
+            "statusMessage": "Saving emergency continuity state"
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "matcher": "manual|auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${PLUGIN_ROOT}/hooks/continuity_hook.py\" --host codex",
+            "commandWindows": "python \"${PLUGIN_ROOT}/hooks/continuity_hook.py\" --host codex",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

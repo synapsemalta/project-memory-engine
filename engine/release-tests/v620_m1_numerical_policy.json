@@ -1,0 +1,585 @@
+{
+  "policy_version": 2,
+  "planning_revision": 2,
+  "release_version": "6.2.0",
+  "status": "PROPOSED_NOT_EXECUTED",
+  "qualification_passed": false,
+  "results": null,
+  "baseline": {
+    "software": "6.1.0 REVIEW-R7",
+    "core_sha256": "4686d692ed14dde35cee9af8bdefee4f05668a5c6e6bacdc0a64469fb70510f2",
+    "approved_61_spec_sha256": "dcb3327393fd3a70dd9825f36df15c455f9730ad2b603ecabdd9762a903f9123"
+  },
+  "proposed_versions": {
+    "durable_schema": 8,
+    "continuity_schema": 3,
+    "public_api": 2,
+    "new_checkpoint_payload": 3,
+    "index_format": 2,
+    "databases": 2
+  },
+  "feature": {
+    "config_key": "memory_interface.jobs.completion_claim_handoff",
+    "default_requested": false,
+    "max_jobs_per_burst": 2,
+    "qualification_manifest": "handoff_qualification.json",
+    "qualified_entries": [],
+    "effective_expression": "requested AND exact_runtime_policy_binding_matches AND storage_durability_worker_environment_tuple_qualified",
+    "missing_or_mismatched_entry": "disabled_with_reason",
+    "experimental_enablement": "test_harness_in_process_only_with_explicit_plan_not_release_authorization",
+    "request_recovery_disabled_by_feature_false": false,
+    "required_cells_per_profile_stratum": 48,
+    "partial_focused_measurement_can_qualify_entire_profile": false
+  },
+  "comparison_families": {
+    "equivalence": "R7 versus R7 with common typed caller",
+    "primary": "R7 versus combined candidate; mandatory new request work included in total workflow time",
+    "ablation": "same combined candidate, mandatory request work on in both arms, handoff off versus on",
+    "new_behavior": "U01-U10 candidate-only correctness/overhead; unsupported R7 capability is not a fabricated baseline failure"
+  },
+  "dimensions": {
+    "corpus": [
+      "small",
+      "large"
+    ],
+    "clients": [
+      1,
+      3,
+      5
+    ],
+    "condition": [
+      "process-cold",
+      "warm"
+    ],
+    "storage_profile": [
+      "local-direct",
+      "offline-copy"
+    ],
+    "provider": [
+      "disabled",
+      "enabled"
+    ],
+    "history": [
+      "basic",
+      "scoped"
+    ],
+    "cell_count": 96
+  },
+  "durability_strata": [
+    "NORMAL/NORMAL",
+    "FULL/FULL"
+  ],
+  "schedule": {
+    "diagnostic_min_pairs": 3,
+    "qualification_pairs_per_cell": 30,
+    "focused_cases": 7,
+    "focused_pairs": 75,
+    "focused_workflows_per_arm": 249,
+    "full_matrix_pairs_per_stratum": 2880,
+    "remaining_pairs_after_focused": 2805,
+    "heavy_tests_during_timing": false,
+    "order": "sequential_cases_alternate_arms_by_pair"
+  },
+  "statistics": {
+    "ratio_direction": "candidate / baseline",
+    "p95": "sorted_values[floor(0.95*(n-1))]",
+    "median": "ordinary median including midpoint average for even n",
+    "bootstrap_unit": "whole paired repetition including all contending clients",
+    "bootstrap_seed": 62002,
+    "bootstrap_resamples": 10000,
+    "ratio_zero_rule": "both zero -> 1; baseline zero candidate positive -> +infinity for lower-is-better; no epsilon floor",
+    "too_few_pairs": "incomplete_not_pass",
+    "boundary_or_no_supported_gain": "inconclusive_or_target_unmet_not_speed_claim"
+  },
+  "metric_rules": [
+    {
+      "comparison": "combined_6.2_vs_exact_R7",
+      "minimum_pairs": 30,
+      "per_cell": true,
+      "matched_policy_required": true,
+      "gate_id": "N01",
+      "metric": "verified_complete_save_ms",
+      "statistic": "median_of_pairwise_group_ratios",
+      "operator": "<=",
+      "threshold": 0.85,
+      "selector": {
+        "corpus": [
+          "large"
+        ],
+        "storage_profile": [
+          "offline-copy"
+        ],
+        "clients": [
+          3,
+          5
+        ],
+        "provider": [
+          "enabled"
+        ]
+      },
+      "isolated_rejection_control": "V05.N01",
+      "confidence": "upper_95_pair_bootstrap_ratio_lt_1"
+    },
+    {
+      "comparison": "combined_6.2_vs_exact_R7",
+      "minimum_pairs": 30,
+      "per_cell": true,
+      "matched_policy_required": true,
+      "gate_id": "N02",
+      "metric": "full_workflow_ms",
+      "statistic": "median_of_pairwise_group_ratios",
+      "operator": "<=",
+      "threshold": 0.85,
+      "selector": {
+        "corpus": [
+          "large"
+        ],
+        "storage_profile": [
+          "offline-copy"
+        ],
+        "clients": [
+          3,
+          5
+        ],
+        "provider": [
+          "enabled"
+        ]
+      },
+      "isolated_rejection_control": "V05.N02",
+      "confidence": "upper_95_pair_bootstrap_ratio_lt_1"
+    },
+    {
+      "comparison": "combined_6.2_vs_exact_R7",
+      "minimum_pairs": 30,
+      "per_cell": true,
+      "matched_policy_required": true,
+      "gate_id": "N03",
+      "metric": "verified_complete_save_ms",
+      "statistic": "median_of_pairwise_group_ratios",
+      "operator": "<=",
+      "threshold": 0.9,
+      "selector": {
+        "corpus": [
+          "large"
+        ],
+        "storage_profile": [
+          "local-direct"
+        ],
+        "clients": [
+          3,
+          5
+        ],
+        "provider": [
+          "enabled"
+        ]
+      },
+      "isolated_rejection_control": "V05.N03",
+      "confidence": "upper_95_pair_bootstrap_ratio_lt_1"
+    },
+    {
+      "comparison": "combined_6.2_vs_exact_R7",
+      "minimum_pairs": 30,
+      "per_cell": true,
+      "matched_policy_required": true,
+      "gate_id": "N04",
+      "metric": "known_source_commit_ms",
+      "statistic": "ratio_of_group_p95",
+      "operator": "<=",
+      "threshold": 1.05,
+      "selector": {
+        "storage_profile": [
+          "local-direct"
+        ]
+      },
+      "isolated_rejection_control": "V05.N04"
+    },
+    {
+      "comparison": "combined_6.2_vs_exact_R7",
+      "minimum_pairs": 30,
+      "per_cell": true,
+      "matched_policy_required": true,
+      "gate_id": "N05",
+      "metric": "verified_complete_save_ms",
+      "statistic": "ratio_of_group_p95",
+      "operator": "<=",
+      "threshold": 1.05,
+      "selector": {
+        "storage_profile": [
+          "local-direct"
+        ]
+      },
+      "isolated_rejection_control": "V05.N05"
+    },
+    {
+      "comparison": "combined_6.2_vs_exact_R7",
+      "minimum_pairs": 30,
+      "per_cell": true,
+      "matched_policy_required": true,
+      "gate_id": "N06",
+      "metric": "retrieval_response_ms",
+      "statistic": "ratio_of_request_p95",
+      "operator": "<=",
+      "threshold": 1.05,
+      "selector": {
+        "storage_profile": [
+          "local-direct"
+        ]
+      },
+      "isolated_rejection_control": "V05.N06",
+      "per_retrieval_route": true
+    },
+    {
+      "comparison": "combined_6.2_vs_exact_R7",
+      "minimum_pairs": 30,
+      "per_cell": true,
+      "matched_policy_required": true,
+      "gate_id": "N07",
+      "metric": "known_source_commit_ms",
+      "statistic": "ratio_of_group_p95",
+      "operator": "<=",
+      "threshold": 1.1,
+      "selector": {
+        "storage_profile": [
+          "offline-copy"
+        ]
+      },
+      "isolated_rejection_control": "V05.N07"
+    },
+    {
+      "comparison": "combined_6.2_vs_exact_R7",
+      "minimum_pairs": 30,
+      "per_cell": true,
+      "matched_policy_required": true,
+      "gate_id": "N08",
+      "metric": "retrieval_response_ms",
+      "statistic": "ratio_of_request_p95",
+      "operator": "<=",
+      "threshold": 1.1,
+      "selector": {
+        "storage_profile": [
+          "offline-copy"
+        ]
+      },
+      "isolated_rejection_control": "V05.N08",
+      "per_retrieval_route": true
+    },
+    {
+      "comparison": "combined_6.2_vs_exact_R7",
+      "minimum_pairs": 30,
+      "per_cell": true,
+      "matched_policy_required": true,
+      "gate_id": "N09",
+      "metric": "full_workflow_ms",
+      "statistic": "ratio_of_group_p95",
+      "operator": "<=",
+      "threshold": 1.1,
+      "selector": {
+        "storage_profile": [
+          "local-direct",
+          "offline-copy"
+        ]
+      },
+      "isolated_rejection_control": "V05.N09"
+    },
+    {
+      "comparison": "combined_6.2_vs_exact_R7",
+      "minimum_pairs": 30,
+      "per_cell": true,
+      "matched_policy_required": true,
+      "gate_id": "N10",
+      "metric": "correct_workflows_per_second",
+      "statistic": "median_of_pairwise_ratios",
+      "operator": ">=",
+      "threshold": 1.1,
+      "selector": {
+        "corpus": [
+          "large"
+        ],
+        "storage_profile": [
+          "offline-copy"
+        ],
+        "clients": [
+          3,
+          5
+        ],
+        "provider": [
+          "enabled"
+        ]
+      },
+      "isolated_rejection_control": "V05.N10",
+      "confidence": "lower_95_pair_bootstrap_ratio_gt_1"
+    },
+    {
+      "comparison": "combined_6.2_vs_exact_R7",
+      "minimum_pairs": 30,
+      "per_cell": true,
+      "matched_policy_required": true,
+      "gate_id": "N11",
+      "metric": "client_full_workflow_ms",
+      "statistic": "ratio_of_client_p95",
+      "operator": "<=",
+      "threshold": 1.1,
+      "selector": {
+        "storage_profile": [
+          "local-direct",
+          "offline-copy"
+        ]
+      },
+      "isolated_rejection_control": "V05.N11"
+    },
+    {
+      "comparison": "resolve_per_workload",
+      "minimum_pairs": 30,
+      "per_cell": true,
+      "matched_policy_required": true,
+      "gate_id": "N12",
+      "metric": "useful_progress_gap_ms",
+      "statistic": "ratio_of_maxima",
+      "operator": "<=",
+      "threshold": 1.1,
+      "selector": {
+        "storage_profile": [
+          "local-direct",
+          "offline-copy"
+        ]
+      },
+      "isolated_rejection_control": "V05.N12",
+      "workloads": [
+        "mixed-read-write",
+        "skewed-receipts",
+        "U10-sustained"
+      ],
+      "comparison_by_workload": {
+        "mixed-read-write": "combined_6.2_vs_exact_R7",
+        "skewed-receipts": "combined_6.2_vs_exact_R7",
+        "U10-sustained": "combined_6.2_handoff_on_vs_off"
+      }
+    },
+    {
+      "comparison": "resolve_per_workload",
+      "minimum_pairs": 30,
+      "per_cell": true,
+      "matched_policy_required": true,
+      "gate_id": "N13",
+      "metric": "jain_service_fairness",
+      "statistic": "baseline_minus_candidate",
+      "operator": "<=",
+      "threshold": 0.02,
+      "selector": {
+        "storage_profile": [
+          "local-direct",
+          "offline-copy"
+        ]
+      },
+      "isolated_rejection_control": "V05.N13",
+      "workloads": [
+        "skewed-receipts",
+        "U10-sustained"
+      ],
+      "comparison_by_workload": {
+        "skewed-receipts": "combined_6.2_vs_exact_R7",
+        "U10-sustained": "combined_6.2_handoff_on_vs_off"
+      }
+    },
+    {
+      "comparison": "combined_6.2_vs_exact_R7",
+      "minimum_pairs": 30,
+      "per_cell": true,
+      "matched_policy_required": true,
+      "gate_id": "N14",
+      "metric": "database_guard_hold_ms",
+      "statistic": "ratio_of_span_p95",
+      "operator": "<=",
+      "threshold": 1.1,
+      "selector": {
+        "storage_profile": [
+          "local-direct",
+          "offline-copy"
+        ]
+      },
+      "isolated_rejection_control": "V05.N14",
+      "per_plane": true,
+      "per_guard_role": true
+    },
+    {
+      "comparison": "combined_6.2_handoff_on_vs_off",
+      "minimum_pairs": 30,
+      "per_cell": true,
+      "matched_policy_required": true,
+      "gate_id": "N15",
+      "metric": "active_request_recovery_ms",
+      "statistic": "ratio_of_request_p95",
+      "operator": "<=",
+      "threshold": 1.1,
+      "selector": {
+        "storage_profile": [
+          "local-direct",
+          "offline-copy"
+        ]
+      },
+      "isolated_rejection_control": "V05.N15",
+      "workloads": [
+        "U10-sustained"
+      ],
+      "per_host_profile": true
+    }
+  ],
+  "absolute_contracts": {
+    "default_api_request_ceiling_ms": 30000,
+    "caller_drain_ms": 30000,
+    "one_final_observation_ms": 5000,
+    "job_lease_seconds": 120,
+    "retry_delays_seconds": [
+      1,
+      5,
+      30,
+      120
+    ],
+    "max_processing_attempts": 5,
+    "max_projection_renders": 2,
+    "changed_by_this_policy": false,
+    "request_capture_recovery_new_time_allowance": "none; same per-call ceiling, every mandatory call and wait stays in total workflow timing"
+  },
+  "safety_rules": [
+    {
+      "gate_id": "Q01",
+      "metric": "required_content_retention",
+      "operator": "==",
+      "threshold": 1.0
+    },
+    {
+      "gate_id": "Q02",
+      "metric": "complete_mandatory_workflow_fraction",
+      "operator": "==",
+      "threshold": 1.0
+    },
+    {
+      "gate_id": "Q03",
+      "metric": "lost_committed_source",
+      "operator": "==",
+      "threshold": 0
+    },
+    {
+      "gate_id": "Q04",
+      "metric": "accepted_stale_dependencies",
+      "operator": "==",
+      "threshold": 0
+    },
+    {
+      "gate_id": "Q05",
+      "metric": "stale_current_vectors",
+      "operator": "==",
+      "threshold": 0
+    },
+    {
+      "gate_id": "Q06",
+      "metric": "foreign_claim_releases",
+      "operator": "==",
+      "threshold": 0
+    },
+    {
+      "gate_id": "Q07",
+      "metric": "duplicate_source_effects",
+      "operator": "==",
+      "threshold": 0
+    },
+    {
+      "gate_id": "Q08",
+      "metric": "false_request_completions",
+      "operator": "==",
+      "threshold": 0
+    },
+    {
+      "gate_id": "Q09",
+      "metric": "old_objective_substitutions",
+      "operator": "==",
+      "threshold": 0
+    },
+    {
+      "gate_id": "Q10",
+      "metric": "dropped_pending_input_notices",
+      "operator": "==",
+      "threshold": 0
+    },
+    {
+      "gate_id": "Q11",
+      "metric": "cross_request_state_links",
+      "operator": "==",
+      "threshold": 0
+    },
+    {
+      "gate_id": "Q12",
+      "metric": "duplicated_external_effects",
+      "operator": "==",
+      "threshold": 0
+    },
+    {
+      "gate_id": "Q13",
+      "metric": "new_timeouts_or_starved_receipts",
+      "operator": "==",
+      "threshold": 0
+    }
+  ],
+  "required_recovery_scenarios": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "U05",
+    "U06",
+    "U07",
+    "U08",
+    "U09",
+    "U10"
+  ],
+  "scenario_evidence": "each required named variant needs raw executed subtests, before/after states and source/host bindings; labels/totals insufficient",
+  "raw_evidence_requirements": [
+    "unique_planned_pairs_groups_clients",
+    "all_failed_attempts",
+    "exact_source_content",
+    "complete_required_rules_and_active_intent",
+    "expected_jobs_derived_from_each_operation",
+    "final_stored_receipt_inventory",
+    "independent_provider_vector_identity",
+    "exact_recovery_selection_and_remaining_outputs",
+    "external_effect_ledger",
+    "capture_pending_and_clock_order_evidence",
+    "actual_connection_policies"
+  ],
+  "request_outcome_rules": {
+    "receipt_success_is_request_completion": false,
+    "summary_is_current_intent_authority": false,
+    "completion_candidate_is_terminal": false,
+    "fresh_completion_inventory_required": true,
+    "uncaptured_notice": "incomplete_recovery",
+    "unobserved_instruction": "not_recoverable_no_invented_content"
+  },
+  "external_qualification": {
+    "native_windows": "pending",
+    "native_powershell_ntfs": "pending",
+    "declared_linux_support_matrix": "pending",
+    "live_codex_compaction": "pending",
+    "live_claude_code_compaction": "pending",
+    "cowork": "portable_fallback_pending_end_to_end_test",
+    "current_source_sdk_1_and_2": "pending",
+    "loaded_sqlite": "pending",
+    "exact_tokenizer_counts": null,
+    "actual_host_input_cached_output_usage": null,
+    "answer_quality": "not_measured"
+  },
+  "source_declared_r7_coverage": {
+    "bounded": 58,
+    "complete_portable": 3,
+    "native_pending": 1,
+    "retain_method_ids": 301,
+    "historical_unmeasured_cells": 89,
+    "historical_diagnostic_missing_pairs_each": 27
+  },
+  "claim_rules": {
+    "speedup": "only source_bound_complete_matched_measured_scope",
+    "native_recovery": "only host_build_capability_and_U08_evidence",
+    "token_saving": "not_from_bytes",
+    "deployment_intent_is_qualification": false
+  },
+  "implementation_addendum": "Fresh Attempt 01 / Milestone 1: comparator correction only; no measured results."
+}

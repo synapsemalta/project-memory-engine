@@ -1,0 +1,20 @@
+{
+  "author": {
+    "name": "Liam Debono"
+  },
+  "description": "Project Memory for Claude Code: keeps a project's decisions, rules, progress and checkpoints on this computer, so a new or shortened chat knows them.",
+  "keywords": [
+    "memory",
+    "persistence",
+    "continuity",
+    "compaction",
+    "recovery",
+    "search",
+    "sqlite",
+    "embeddings",
+    "mcp"
+  ],
+  "license": "Apache-2.0",
+  "name": "project-memory",
+  "version": "8.3.1"
+}

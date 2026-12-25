@@ -1,0 +1,111 @@
+{
+  "allow_missing_native_for_certified_release": false,
+  "allowed_cross_owner_checkpoint_links": 0,
+  "allowed_duplicate_source_effects": 0,
+  "allowed_stale_commits": 0,
+  "benchmark_scope": "Local scripted completed workflows; no actual model usage or answer-quality certification.",
+  "candidate_only_capability_gaps": [
+    "native_windows",
+    "native_linux",
+    "live_gui_hosts",
+    "verified_sqlite_runtime",
+    "actual_host_tokens",
+    "exact_tokenizer"
+  ],
+  "corpora": {
+    "large": {
+      "branches": 6,
+      "counts": {
+        "artifacts": 800,
+        "decisions": 1200,
+        "steps": 10000,
+        "tasks": 1200
+      },
+      "historical_checkpoints": 25,
+      "required_ids": [
+        "DEC-00000",
+        "DEC-00001",
+        "DEC-00002",
+        "DEC-00003",
+        "DEC-00004",
+        "DEC-00005",
+        "DEC-00006",
+        "DEC-00007",
+        "DEC-00008",
+        "DEC-00009",
+        "DEC-00010",
+        "DEC-00011",
+        "DEC-00012",
+        "DEC-00013",
+        "DEC-00014",
+        "DEC-00015",
+        "DEC-00016",
+        "DEC-00017",
+        "DEC-00018",
+        "DEC-00019"
+      ],
+      "sha256": "144dbcf0c0aa6a89f5fca98fc2b6cc76e66b43385407599c585719275f9db9de"
+    },
+    "small": {
+      "branches": 6,
+      "counts": {
+        "artifacts": 80,
+        "decisions": 120,
+        "steps": 1000,
+        "tasks": 120
+      },
+      "historical_checkpoints": 25,
+      "required_ids": [
+        "DEC-00000",
+        "DEC-00001",
+        "DEC-00002",
+        "DEC-00003",
+        "DEC-00004",
+        "DEC-00005",
+        "DEC-00006",
+        "DEC-00007",
+        "DEC-00008",
+        "DEC-00009",
+        "DEC-00010",
+        "DEC-00011",
+        "DEC-00012",
+        "DEC-00013",
+        "DEC-00014",
+        "DEC-00015",
+        "DEC-00016",
+        "DEC-00017",
+        "DEC-00018",
+        "DEC-00019"
+      ],
+      "sha256": "6ec76c704bf43bd465abe3acfb31ed696de56e78f383c7bc949b98fcc872c34f"
+    }
+  },
+  "mandatory_safety_cases": "X01-X06,T01-T56",
+  "other_p95_time_ratio_max": 1.1,
+  "performance_targets_are_proposed": true,
+  "policy_version": 1,
+  "primary_median_completed_task_time_ratio_max": 0.95,
+  "primary_median_returned_token_ratio_max": 0.9,
+  "release_version": "6.1.0",
+  "required_clients": [
+    1,
+    3,
+    5
+  ],
+  "required_conditions": [
+    "process-cold",
+    "warm"
+  ],
+  "required_constraint_retention": 1.0,
+  "required_platforms": [
+    "macOS-arm64",
+    "Linux-declared-runtime",
+    "Windows-11-x64-NTFS"
+  ],
+  "required_profiles": [
+    "local-direct",
+    "offline-copy"
+  ],
+  "required_repetitions": 30,
+  "seed": 610
+}

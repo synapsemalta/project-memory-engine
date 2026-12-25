@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "project-memory-local",
+  "description": "Project Memory for Claude Code, from this computer.",
+  "owner": {
+    "name": "Liam Debono"
+  },
+  "plugins": [
+    {
+      "name": "project-memory",
+      "description": "Durable local project memory with compaction-safe semantic continuity.",
+      "author": {
+        "name": "Liam Debono"
+      },
+      "category": "productivity",
+      "source": "./project-memory"
+    }
+  ]
+}

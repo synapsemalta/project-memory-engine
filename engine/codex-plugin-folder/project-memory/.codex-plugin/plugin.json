@@ -1,0 +1,31 @@
+{
+  "author": {
+    "name": "Liam Debono"
+  },
+  "description": "Project Memory for Codex: keeps a project's decisions, rules, progress and checkpoints on this computer, so a new or shortened chat knows them.",
+  "interface": {
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "category": "Productivity",
+    "defaultPrompt": "Boot Project Memory for the selected workspace, then preserve durable history and compaction-safe continuity according to the bundled skill.",
+    "developerName": "Liam Debono",
+    "displayName": "Project Memory",
+    "longDescription": "Keeps validated history in a durable local SQLite database and unfinished intent in a separate provisional continuity store with native compaction hooks where supported.",
+    "shortDescription": "Durable history and compaction-safe continuity"
+  },
+  "keywords": [
+    "memory",
+    "continuity",
+    "compaction",
+    "sqlite",
+    "recovery",
+    "embeddings"
+  ],
+  "license": "Apache-2.0",
+  "mcpServers": "./.mcp.json",
+  "name": "project-memory",
+  "skills": "./skills/",
+  "version": "8.3.1"
+}

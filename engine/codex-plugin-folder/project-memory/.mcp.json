@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "project-memory-embed-bridge": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "${PLUGIN_ROOT}/mcp-bridge",
+        "project-memory-bridge"
+      ]
+    }
+  }
+}

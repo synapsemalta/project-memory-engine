@@ -1,0 +1,20 @@
+{
+  "name": "project-memory-local",
+  "interface": {
+    "displayName": "Project Memory Local"
+  },
+  "plugins": [
+    {
+      "name": "project-memory",
+      "source": {
+        "source": "local",
+        "path": "./project-memory"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
