@@ -68,6 +68,7 @@ show it.
 ## Reading on
 
 - [The system card](SYSTEM-CARD.md): what it needs, how it was tested, what it can't do
+- [The technical specification](Project-Memory-Engine-Technical-Specification.pdf): every part, how the parts talk, what is stored where, and the limits (PDF, 61 pages)
 - [What every call does](../engine/codex-skills-folder/project-memory/references/API-8.3.1.md)
 - [The guide to Setup and the control panel](../setup/docs/USER-GUIDE.md)
 - [Building and testing](BUILDING.md)
